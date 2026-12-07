@@ -18,15 +18,23 @@ a:active{background:#f1ede0}
 .tx b{display:block;font-size:17px}
 .tx span{font-size:13px;color:var(--mut)}
 .go{color:var(--ac);font-size:20px}
+.eb{width:100%;display:block;font:inherit;font-size:16px;font-weight:800;padding:14px;margin-bottom:16px;border-radius:16px;border:2px solid var(--ac);background:var(--card);color:var(--ac);touch-action:manipulation}
+.eb.on{background:#f4efc9;color:#4d4a2a;border-color:#c9b94a}
 </style>
 </head>
 <body>
 <main>
 <h1>📚 시험 대비 요약</h1>
 <p class="sub">과목을 골라 들어가세요</p>
+<button class="eb" id="eb"></button>
 <a href="crm_summary_v2.html"><div class="ic" style="background:#e3eee6">🤝</div><div class="tx"><b>고객관계관리</b><span>6장 고객유형 · 7장 고객응대 · 8장 전략적 CRM</span></div><div class="go">›</div></a>
 </main>
 <script>
+let easy=false;try{easy=localStorage.getItem('easy')==='1'}catch(x){}
+const eb=document.getElementById('eb');
+function ap(){eb.textContent=easy?'🐣 쉬운 모드 켜짐 (누르면 끄기)':'🐣 쉬운 모드로 보기';eb.classList.toggle('on',easy);document.querySelectorAll('a').forEach(a=>{a.href=a.getAttribute('href').split('?')[0]+(easy?'?easy=1':'')})}
+eb.onclick=()=>{easy=!easy;try{localStorage.setItem('easy',easy?'1':'0')}catch(x){}ap()};
+ap();
 let t=0;
 document.addEventListener('touchend',e=>{const x=Date.now();if(x-t<350)e.preventDefault();t=x},{passive:false});
 ['gesturestart','gesturechange','dblclick'].forEach(v=>document.addEventListener(v,e=>e.preventDefault()));
